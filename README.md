@@ -14,6 +14,7 @@ Tested guests: RHEL 8, 9, 10, Windows Server 2025 and Windows 11 (see [Tested](#
 
 ## Limitations in 4.20 and 5.0
 
+- [Attack surface of unconfined VSOCK](https://github.com/kubevirt/enhancements/blob/main/veps/sig-compute/222-vsock-netns-vep/vep.md#attack-surface-of-unconfined-vsock)
 - **Feature gate:** OpenShift Virtualization 4.20 is based on KubeVirt 1.6 and 5.0 on
   KubeVirt 1.9. In both, the `VSOCK` feature gate is Alpha and off by default. Turning
   it on needs the **unsupported** jsonpatch annotation (step 1).
