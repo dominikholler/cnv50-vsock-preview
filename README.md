@@ -49,6 +49,7 @@ vms/windows11-iso.yaml          Windows 11 ISO, imported once, shared by all Win
 vms/windows11-vsock.yaml        Windows 11 Pro VM, unattended install from that ISO
 guest/rhel8-rhel9/              the same guest files, plus install.sh for existing VMs
 windows/enable-ssh.ps1          Windows guest setup for existing VMs
+modification/                   step-by-step flow for modifying existing RHEL 8/9/10 VMs
 ```
 
 ## 1. Enable the feature (cluster-admin)
@@ -133,6 +134,9 @@ host key. Add `-o HostKeyAlias=<vm>.$NS` to the `ssh` command to keep one key pe
 1. Add `spec.template.spec.domain.devices.autoattachVSOCK: true` to the VM and restart it.
 2. Copy `guest/rhel8-rhel9/` into the guest and run `sudo ./install.sh`.
 3. To undo: `sudo ./uninstall.sh`.
+
+[`modification/README.md`](modification/README.md) walks the same flow end to end
+on throwaway RHEL 8, 9 and 10 VMs, with a check at each step.
 
 The SELinux module (`sshd_vsock.cil`) allows only what systemd and sshd need on the vsock socket:
 
