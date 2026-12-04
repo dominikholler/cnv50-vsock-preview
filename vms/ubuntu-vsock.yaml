@@ -1,0 +1,43 @@
+# Ubuntu VM reachable with `virtctl ssh --vsock`.
+# Ubuntu 26.04 ships systemd-ssh-generator, which creates the vsock listener at
+# boot, so the guest needs no extra setup. The root disk is imported from the
+# KubeVirt Ubuntu containerdisk image into a DataVolume, so the VM keeps its
+# state across restarts.
+#
+#   sed "s|REPLACE_WITH_YOUR_SSH_PUBLIC_KEY|$(cat ~/.ssh/vsock_test.pub)|" vms/ubuntu-vsock.yaml | oc apply -n $NS -f -
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: ubuntu-vsock
+spec:
+  runStrategy: Always
+  instancetype:
+    name: u1.medium
+  preference:
+    name: ubuntu
+  dataVolumeTemplates:
+    - metadata:
+        name: ubuntu-vsock-root
+      spec:
+        source:
+          registry:
+            url: docker://quay.io/containerdisks/ubuntu:26.04
+        storage:
+          resources:
+            requests:
+              storage: 10Gi
+  template:
+    spec:
+      domain:
+        devices:
+          autoattachVSOCK: true
+      volumes:
+        - name: rootdisk
+          dataVolume:
+            name: ubuntu-vsock-root
+        - name: cloudinitdisk
+          cloudInitNoCloud:
+            userData: |-
+              #cloud-config
+              ssh_authorized_keys:
+                - REPLACE_WITH_YOUR_SSH_PUBLIC_KEY
