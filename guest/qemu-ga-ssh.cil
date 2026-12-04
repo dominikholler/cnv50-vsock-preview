@@ -1,0 +1,7 @@
+; Allow the QEMU guest agent to manage SSH authorized_keys for users, which is
+; what KubeVirt's QemuGuestAgent access credentials need. RHEL's targeted
+; policy otherwise denies even reading the user's .ssh directory.
+(allow virt_qemu_ga_t ssh_home_t (dir (getattr search open read write add_name remove_name setattr)))
+(allow virt_qemu_ga_t ssh_home_t (file (getattr open read write create rename setattr unlink)))
+(allow virt_qemu_ga_t user_home_dir_t (dir (getattr search open add_name write setattr)))
+(allow virt_qemu_ga_t self (capability (chown dac_override fowner fsetid)))
